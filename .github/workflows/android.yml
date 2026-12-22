@@ -28,17 +28,17 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q Faderfin_NonRoot_Prototype.zip
-          test -f Faderfin_NonRoot/settings.gradle.kts
-          test -f Faderfin_NonRoot/app/build.gradle.kts
+          unzip -q GlassVolume-Project.zip
+          test -f GlassVolume/settings.gradle.kts
+          test -f GlassVolume/app/build.gradle.kts
 
       - name: Build debug APK
-        run: gradle -p Faderfin_NonRoot :app:assembleDebug
+        run: gradle -p GlassVolume :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: GlassVolume-debug-apk
-          path: Faderfin_NonRoot/app/build/outputs/apk/debug/*.apk
+          path: GlassVolume/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
